@@ -9,17 +9,16 @@ finish-args:
   - --share=ipc
   - --socket=fallback-x11
   - --socket=wayland
-  # Audio access
-  # for sound notifications
+  # Audio access for sound notifications
   - --socket=pulseaudio
-  # Filesystem access
+  # Download folder access to save the downloaded files
   - --filesystem=xdg-download
-  # Network access
+  # Network access, for obvious reason
   - --share=network
-  # Tray icon
-  - --talk-name=org.freedesktop.Notifications
   # OpenGL access
   - --device=dri
+  # to display a notification area icon in environments where this is supported
+  - --talk-name=org.kde.StatusNotifierWatcher
 cleanup:
   - /include
   - /lib/cmake
@@ -91,8 +90,9 @@ modules:
         sha256: 11356e4242151b9014fa6209c1f0360b699b72ef8ab47dbeb81cc23be7db9049
       - type: patch
         paths:
-          - gcc-10.patch
-          - gcc-15.patch
-          - use_download_dir_as_default.patch
+          - patches/01-gcc-10.patch
+          - patches/02-gcc-15.patch
+          - patches/03-use_download_dir_as_default.patch
+          - patches/04-flatpak-icon-names.patch
       - type: file
         path: com.ugetdm.uGet.appdata.xml
